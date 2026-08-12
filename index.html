@@ -54,11 +54,11 @@
       letter-spacing: 0.1em;
       text-decoration: none;
     }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
     .nav-links a {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--cream);
       text-decoration: none;
@@ -193,11 +193,7 @@
       margin-top: 52px;
     }
     .pillar { border-top: 2px solid var(--gold); padding-top: 22px; }
-    .pillar-icon {
-      width: 36px; height: 2px;
-      background: var(--red);
-      margin-bottom: 16px;
-    }
+    .pillar-icon { width: 36px; height: 2px; background: var(--red); margin-bottom: 16px; }
     .pillar-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.25rem;
@@ -215,37 +211,74 @@
     /* BOARD */
     #board { background: var(--white); }
     #board .section-title { color: var(--navy); }
-    .board-card {
+    .board-grid {
       margin-top: 44px;
-      display: flex;
-      gap: 36px;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .board-card {
       background: var(--cream);
       border: 1px solid var(--cream-dark);
-      border-left: 4px solid var(--red);
-      padding: 36px 40px;
+      border-top: 3px solid var(--red);
+      padding: 30px 28px;
       border-radius: 2px;
     }
-    .board-logo { flex-shrink: 0; width: 90px; }
+    .board-card.gold-top { border-top-color: var(--gold); }
+    .board-initials {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
     .board-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.3rem;
       font-weight: 600;
       color: var(--navy);
       margin-bottom: 4px;
     }
     .board-role {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--red);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
+    .board-card.gold-top .board-role { color: var(--gold); }
     .board-bio {
-      font-size: 0.97rem;
+      font-size: 0.93rem;
       font-weight: 300;
-      line-height: 1.82;
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+    .board-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+    .board-note {
+      margin-top: 36px;
+      padding: 22px 28px;
+      border-left: 3px solid var(--gold);
+      background: var(--cream);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.78;
       color: var(--text-mid);
     }
 
@@ -306,6 +339,28 @@
     }
     .btn-submit:hover { background: var(--red-light); }
 
+    /* PATRONS */
+    #patrons { background: var(--cream); }
+    #patrons .section-title { color: var(--navy); }
+    .patrons-body {
+      font-size: 1.03rem;
+      font-weight: 300;
+      line-height: 1.88;
+      color: var(--text-mid);
+    }
+    .patrons-body p + p { margin-top: 18px; }
+    .patrons-quote {
+      margin: 36px 0;
+      padding: 24px 32px;
+      border-left: 3px solid var(--red);
+      background: var(--cream-dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
     /* FOOTER */
     footer {
       background: #0F0F1A;
@@ -336,11 +391,10 @@
 
     /* RESPONSIVE */
     @media (max-width: 680px) {
-      nav { padding: 0 20px; }
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 0.68rem; letter-spacing: 0.1em; }
+      nav { padding: 0 16px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.65rem; letter-spacing: 0.08em; }
       section { padding: 68px 20px; }
-      .board-card { flex-direction: column; gap: 18px; padding: 26px 22px; }
       .contact-form { grid-template-columns: 1fr; }
       footer { flex-direction: column; align-items: center; }
       .footer-right { text-align: center; }
@@ -356,6 +410,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#mission">Mission</a></li>
     <li><a href="#board">Board</a></li>
+    <li><a href="#patrons">Our Patrons</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -365,7 +420,7 @@
   <img class="hero-logo" src="logo.png" alt="Sts. Cosmas & Damian Hemophilia Institute Crest" />
   <h1 class="hero-title">Sts. <span>Cosmas</span> &amp; <span>Damian</span><br>Hemophilia Institute</h1>
   <div class="hero-rule"></div>
-  <p class="hero-sub">Catholic Medical Care &nbsp;&bull;&nbsp; Hemophilia &amp; Surgical Excellence</p>
+  <p class="hero-sub">Medical Research &nbsp;&bull;&nbsp; Hemophilia &amp; Surgical Excellence</p>
   <p class="hero-tag">Currently in its founding stage &mdash; Est. 2025</p>
   <div class="hero-scroll"><span></span></div>
 </section>
@@ -377,8 +432,9 @@
     <h2 class="section-title">A Foundation Built<br>From Lived Experience</h2>
     <div class="gold-rule"></div>
     <div class="section-body">
-      <p>The Sts. Cosmas &amp; Damian Hemophilia Institute is a Catholic medical foundation currently in its founding stage, dedicated to the comprehensive care of individuals living with hemophilia and related bleeding disorders. Named in honor of the holy physician-martyrs Sts. Cosmas and Damian, the Institute is being built upon the principle that those with bleeding disorders deserve not only specialized hematological treatment, but access to the full breadth of surgical and medical care, performed by clinicians trained and prepared for the unique physiological demands that hemophilia presents.</p>
-      <p>Rooted in the tradition of the Catholic Church and her centuries-long commitment to the care of the sick, the Institute will further provide for the spiritual welfare of its patients and staff through dedicated chaplaincy and sacramental ministry in the Traditional Rite. We are presently in the early stages of establishing the legal and organizational foundation of the Institute, and we welcome the support of all who share our conviction that every hemophiliac deserves care that is both medically excellent and humanly dignified.</p>
+      <p>The Sts. Cosmas &amp; Damian Hemophilia Institute is a medical foundation currently in its founding stage, dedicated to advancing the understanding and treatment of hemophilia and related bleeding disorders. Named in honor of the physician-martyrs Sts. Cosmas and Damian, the Institute was established with a clear and twofold conviction: that hemophilia remains an insufficiently understood condition within the broader surgical and medical landscape, and that those who live with it deserve institutions willing to pursue that understanding with rigor and purpose.</p>
+      <p>In its initial phase, the Institute is focused on medical research and the exploration of how hemophiliac patients can be better served across all areas of medicine, not only in the management of the disorder itself, but in the full spectrum of surgical and perioperative care. The establishment of direct patient care services and clinical facilities represents the longer-term horizon of this work, toward which current research efforts are oriented.</p>
+      <p>The Institute is planned to be headquartered in the United States, with active consideration being given to a future European presence, most notably in Catalonia, Spain. Founded on the principle that medicine must serve the whole person, the Institute is guided by a tradition of care that places equal weight on scientific excellence and human dignity.</p>
     </div>
   </div>
 </section>
@@ -390,28 +446,28 @@
     <h2 class="section-title">Integrated Care for<br>the Whole Patient</h2>
     <div class="gold-rule"></div>
     <div class="section-body">
-      <p>Our vision is to provide and support integrated care ensuring that a hemophiliac patient requiring any surgical intervention, from routine procedures to complex operations, receives treatment within an environment of clinical excellence and patient safety.</p>
+      <p>The mission of the Sts. Cosmas &amp; Damian Hemophilia Institute is to pursue, through rigorous medical research and institutional development, a standard of care for hemophiliac patients that the current medical landscape has yet to fully establish. We believe that a person living with hemophilia who requires surgical intervention of any kind, whether orthopedic, rheumatological, or otherwise, should have access to clinical teams that are not merely aware of their condition, but genuinely trained and prepared to meet its demands. Our research mission is oriented toward making that standard of care a reality.</p>
     </div>
     <div class="pillars">
       <div class="pillar">
         <div class="pillar-icon"></div>
-        <p class="pillar-title">Hematological Care</p>
-        <p class="pillar-body">Specialized treatment of hemophilia and related bleeding disorders, including factor replacement therapy, inhibitor management, and lifelong patient care coordination.</p>
+        <p class="pillar-title">Hematological Research</p>
+        <p class="pillar-body">Advancing the scientific understanding of hemophilia and related bleeding disorders, with a focus on how the condition intersects with broader medical and surgical practice.</p>
       </div>
       <div class="pillar">
         <div class="pillar-icon"></div>
         <p class="pillar-title">Surgical Readiness</p>
-        <p class="pillar-body">Orthopedic, rheumatological, and general surgical teams trained and equipped for the perioperative demands that hemophilia presents, from pre-operative factor management to post-operative monitoring.</p>
+        <p class="pillar-body">Developing protocols and training frameworks to ensure that surgical teams, across orthopedics, rheumatology, and beyond, are genuinely prepared for the perioperative demands hemophilia presents.</p>
       </div>
       <div class="pillar">
         <div class="pillar-icon"></div>
-        <p class="pillar-title">Anesthesia &amp; Safety</p>
-        <p class="pillar-body">Dedicated anesthesiology protocols specific to hemophiliac patients, addressing the heightened risks of bleeding during sedation and careful coagulation management throughout every procedure.</p>
+        <p class="pillar-title">Patient Advocacy</p>
+        <p class="pillar-body">Ensuring that the voice of the hemophilia community remains central to every aspect of the Institute's research priorities, institutional development, and future clinical direction.</p>
       </div>
       <div class="pillar">
         <div class="pillar-icon"></div>
-        <p class="pillar-title">Spiritual Welfare</p>
-        <p class="pillar-body">Chaplaincy and sacramental ministry in the Traditional Latin Rite, providing for the spiritual needs of patients and staff in accord with the Catholic medical tradition.</p>
+        <p class="pillar-title">Future Patient Care</p>
+        <p class="pillar-body">Working toward the establishment of dedicated clinical facilities where hemophiliac patients receive comprehensive surgical and hematological care under one roof, in the United States and Europe.</p>
       </div>
     </div>
   </div>
@@ -419,20 +475,33 @@
 
 <!-- BOARD -->
 <section id="board">
-  <div class="section-inner">
+  <div class="section-inner wide">
     <p class="section-label">Governance</p>
     <h2 class="section-title">Board of Directors</h2>
     <div class="gold-rule"></div>
     <div class="section-body">
-      <p>The Institute is governed by a founding Board of Directors whose members bring together clinical expertise, institutional leadership, and personal commitment to the hemophilia community. Additional board members, clinical advisors, and chaplaincy partners are currently being recruited.</p>
+      <p>The Institute is presently governed by a founding Board of Directors consisting of three members. Two of the Institute's founding board members are themselves individuals living with hemophilia, bringing to its governance a depth of lived experience that informs every aspect of the Institute's mission and direction. The third brings professional expertise in institutional development and organizational leadership. Together, the Board is committed to ensuring that the Institute's work remains grounded in both clinical ambition and the realities faced daily by the hemophilia community.</p>
     </div>
-    <div class="board-card">
-      <img class="board-logo" src="logo.png" alt="SCDHI Crest" />
-      <div>
-        <p class="board-name">[Full Name]</p>
-        <p class="board-role">Founder &amp; Board Member</p>
-        <p class="board-bio">I am the Founder and a founding Board Member of the Sts. Cosmas &amp; Damian Hemophilia Institute. I live with severe hemophilia and have undergone numerous surgeries throughout my life. Through that experience I recognized how inadequately the medical landscape serves hemophiliac patients requiring surgical care, where the risks our condition introduces are often poorly understood. Named for the twin physician-martyrs Sts. Cosmas and Damian, this Institute is my response to that gap, born from personal suffering and my commitment to the Traditional Catholic Faith. We are currently in our early founding stages, seeking board members, clinical advisors, and supporters who share this vision. It is my hope that what began in suffering will become, by the grace of God, a lasting resource for the hemophilia community.</p>
+    <div class="board-note">
+      The Board is actively seeking additional members, including clinical advisors, legal counsel, and healthcare administrators, as the Institute moves through its founding stage. Inquiries are welcomed through the contact section below.
+    </div>
+  </div>
+</section>
+
+<!-- PATRONS -->
+<section id="patrons">
+  <div class="section-inner">
+    <p class="section-label">Our Patrons</p>
+    <h2 class="section-title">Sts. Cosmas &amp; Damian</h2>
+    <div class="gold-rule"></div>
+    <div class="patrons-body">
+      <p>Sts. Cosmas and Damian were twin brothers and physicians who practiced medicine in third-century Syria, in the region then known as Arabia. They are among the most venerated physician-saints in the history of the Church, celebrated not only for their medical skill but for the manner in which they practiced it: freely, and without payment, earning them the ancient title of "Anargyroi," meaning the silverless ones, or those who took no money for their work.</p>
+      <div class="patrons-quote">
+        "They healed the sick without charge, asking nothing in return but faith."
       </div>
+      <p>Their dedication to the sick was inseparable from their Christian faith, and it was ultimately that faith which led to their martyrdom under the Emperor Diocletian, around the year 287 AD. They are venerated across both the Eastern and Western Church, and their feast day, the 27th of September, has been observed since the earliest centuries of Christianity.</p>
+      <p>Sts. Cosmas and Damian are the traditional patron saints of physicians, surgeons, pharmacists, and the medical sciences. They were chosen as the patrons of this Institute not only for that reason, but because their example speaks directly to what this work aspires to be: medicine practiced with genuine care for the patient, rigorous in its craft, and rooted in something greater than professional obligation alone.</p>
+      <p>Their intercession is sought for all those the Institute serves, and for all those who labor within it.</p>
     </div>
   </div>
 </section>
@@ -444,7 +513,7 @@
     <h2 class="section-title">Partner With Us</h2>
     <div class="gold-rule"></div>
     <div class="section-body">
-      <p>We are actively seeking board members, clinical advisors, chaplaincy partners, and supporters who share our vision. Whether you are a hematologist, surgeon, healthcare administrator, member of the faithful, or a patient or family member affected by hemophilia, we welcome your inquiry.</p>
+      <p>We are actively seeking board members, clinical advisors, and supporters who share our vision. Whether you are a hematologist, surgeon, healthcare administrator, or a patient or family member affected by hemophilia, we welcome your inquiry.</p>
     </div>
     <form class="contact-form" onsubmit="handleSubmit(event)">
       <div class="form-group">
@@ -510,7 +579,7 @@
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.section-inner, .pillar, .board-card').forEach(el => {
+  document.querySelectorAll('.section-inner, .pillar, .board-card, .board-note, .patrons-quote').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
